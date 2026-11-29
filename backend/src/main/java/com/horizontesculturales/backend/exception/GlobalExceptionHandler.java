@@ -6,6 +6,8 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
 import org.springframework.web.bind.MethodArgumentNotValidException;
 
@@ -37,5 +39,10 @@ public class GlobalExceptionHandler {
             HttpStatus.BAD_REQUEST, "Hay datos incorrectos en el formulario");
         problema.setProperty("errores", Map.of(ex.getCampo(), ex.getMessage()));
         return problema;
+    }
+    @ExceptionHandler(MaxUploadSizeExceededException.class)
+    public ProblemDetail manejarArchivoGrande(MaxUploadSizeExceededException ex) {
+        return ProblemDetail.forStatusAndDetail(
+            HttpStatusCode.valueOf(413), "La imagen es demasiado grande (máximo 5 MB)");
     }
 }

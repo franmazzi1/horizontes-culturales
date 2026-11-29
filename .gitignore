@@ -34,3 +34,6 @@ target/
 # OS files
 Thumbs.db
 .DS_Store
+
+# Imagenes subidas desde el panel (son datos, no codigo)
+/uploads/

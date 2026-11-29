@@ -59,7 +59,8 @@ public class SecurityConfig {
                     "/img/**",
                     "/fonts/**",
                     "/favicon.ico",
-                    "/admin/**").permitAll()
+                    "/admin/**",
+                    "/uploads/**").permitAll()
 
                 .anyRequest().hasRole("ADMIN"))
 
