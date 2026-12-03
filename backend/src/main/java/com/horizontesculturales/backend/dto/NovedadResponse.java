@@ -1,6 +1,7 @@
 package com.horizontesculturales.backend.dto;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import com.horizontesculturales.backend.model.Novedad;
 
@@ -10,11 +11,16 @@ public record NovedadResponse(
     String contenido,
     LocalDate fecha,
     boolean destacado,
-    Long eventoId
+    Long eventoId,
+    List<MultimediaResponse> multimedia
 ) {
 
     public static NovedadResponse desde(Novedad novedad) {
         Long eventoId = novedad.getEvento() != null ? novedad.getEvento().getId() : null;
+
+        List<MultimediaResponse> multimedia = novedad.getMultimedia().stream()
+            .map(MultimediaResponse::desde)
+            .toList();
 
         return new NovedadResponse(
             novedad.getId(),
@@ -22,7 +28,8 @@ public record NovedadResponse(
             novedad.getContenido(),
             novedad.getFecha(),
             novedad.estaDestacada(),
-            eventoId
+            eventoId,
+            multimedia
         );
     }
 }

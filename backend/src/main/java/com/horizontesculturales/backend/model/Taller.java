@@ -2,7 +2,11 @@ package com.horizontesculturales.backend.model;
 
 import java.util.HashSet;
 import java.util.Set;
+import java.util.ArrayList;
+import java.util.List;
 
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,6 +16,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+
 
 @Entity
 @Table(name = "talleres")
@@ -34,6 +39,10 @@ public class Taller {
         inverseJoinColumns = @JoinColumn(name = "persona_id")
     )
     private Set<Persona> profesores = new HashSet<>();
+
+    @OneToMany(mappedBy = "taller")
+    @OrderBy("id ASC")
+    private List<Multimedia> multimedia = new ArrayList<>();
 
     public Taller() {
     }
@@ -67,5 +76,8 @@ public class Taller {
     }
     public void setProfesores(Set<Persona> profesores) {
         this.profesores = profesores;
+    }
+    public List<Multimedia> getMultimedia() {
+        return multimedia;
     }
 }

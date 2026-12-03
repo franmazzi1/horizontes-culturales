@@ -10,7 +10,8 @@ public record TallerResponse(
     Long id,
     String nombre,
     String descripcion,
-    List<PersonaResponse> profesores
+    List<PersonaResponse> profesores,
+    List<MultimediaResponse> multimedia
 ) {
 
     public static TallerResponse desde(Taller taller) {
@@ -19,11 +20,16 @@ public record TallerResponse(
             .map(PersonaResponse::desde)
             .toList();
 
+        List<MultimediaResponse> multimedia = taller.getMultimedia().stream()
+            .map(MultimediaResponse::desde)
+            .toList();
+
         return new TallerResponse(
             taller.getId(),
             taller.getNombre(),
             taller.getDescripcion(),
-            profesores
+            profesores,
+            multimedia
         );
     }
 }

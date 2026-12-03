@@ -1,5 +1,9 @@
 package com.horizontesculturales.backend.model;
+import java.util.ArrayList;
+import java.util.List;
 
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -20,6 +24,9 @@ public class Persona {
 
     @Column(length = 255)
     private String referencia;
+    @OneToMany(mappedBy = "persona")
+    @OrderBy("id ASC")
+    private List<Multimedia> multimedia = new ArrayList<>();
 
     public Persona() {
     }
@@ -46,5 +53,8 @@ public class Persona {
     }
     public void setReferencia(String referencia) {
         this.referencia = referencia;
+    }
+    public List<Multimedia> getMultimedia() {
+        return multimedia;
     }
 }

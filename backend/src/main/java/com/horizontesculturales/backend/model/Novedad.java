@@ -1,10 +1,15 @@
 package com.horizontesculturales.backend.model;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 
 import org.hibernate.annotations.OnDelete;
 import org.hibernate.annotations.OnDeleteAction;
+import java.util.ArrayList;
+import java.util.List;
 
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -12,6 +17,8 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
 
 @Entity
@@ -38,6 +45,10 @@ public class Novedad {
     @JoinColumn(name = "evento_id")
     @OnDelete(action = OnDeleteAction.CASCADE)
     private Evento evento;
+    
+    @OneToMany(mappedBy = "novedad")
+    @OrderBy("id ASC")
+    private List<Multimedia> multimedia = new ArrayList<>();
 
     public Novedad() {
     }
@@ -86,5 +97,8 @@ public class Novedad {
     }
     public boolean estaDestacada() {
         return evento != null ? evento.isDestacado() : destacado;
+    }
+    public List<Multimedia> getMultimedia() {
+        return multimedia;
     }
 }

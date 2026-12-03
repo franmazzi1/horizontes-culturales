@@ -25,8 +25,30 @@ public class MultimediaController {
 
     @PostMapping("/eventos/{eventoId}/multimedia")
     @ResponseStatus(HttpStatus.CREATED)
-    public MultimediaResponse agregarAEvento(@PathVariable Long eventoId, @Valid @RequestBody MultimediaRequest request) {
+    public MultimediaResponse agregarAEvento(@PathVariable Long eventoId,
+                                             @Valid @RequestBody MultimediaRequest request) {
         return MultimediaResponse.desde(multimediaService.agregarAEvento(eventoId, request));
+    }
+
+    @PostMapping("/talleres/{tallerId}/multimedia")
+    @ResponseStatus(HttpStatus.CREATED)
+    public MultimediaResponse agregarATaller(@PathVariable Long tallerId,
+                                             @Valid @RequestBody MultimediaRequest request) {
+        return MultimediaResponse.desde(multimediaService.agregarATaller(tallerId, request));
+    }
+
+    @PostMapping("/novedades/{novedadId}/multimedia")
+    @ResponseStatus(HttpStatus.CREATED)
+    public MultimediaResponse agregarANovedad(@PathVariable Long novedadId,
+                                              @Valid @RequestBody MultimediaRequest request) {
+        return MultimediaResponse.desde(multimediaService.agregarANovedad(novedadId, request));
+    }
+
+    @PostMapping("/personas/{personaId}/multimedia")
+    @ResponseStatus(HttpStatus.CREATED)
+    public MultimediaResponse agregarAPersona(@PathVariable Long personaId,
+                                              @Valid @RequestBody MultimediaRequest request) {
+        return MultimediaResponse.desde(multimediaService.agregarAPersona(personaId, request));
     }
 
     @DeleteMapping("/multimedia/{id}")
