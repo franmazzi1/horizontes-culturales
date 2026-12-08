@@ -35,17 +35,19 @@ public class AdministradorInicial implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
-        if (usuarioRepository.count() > 0) {
+        if (usuarioRepository.existsByRol(Rol.ADMIN)) {
             return;
         }
         if (email.isBlank() || password.length() < LARGO_MINIMO) {
-            log.warn("No hay usuarios y faltan ADMIN_EMAIL o ADMIN_PASSWORD (minimo {} caracteres): "
+            log.warn("No hay administrador y faltan ADMIN_EMAIL o ADMIN_PASSWORD (minimo {} caracteres): "
                 + "no se creo el administrador inicial", LARGO_MINIMO);
             return;
         }
 
         String emailNormalizado = email.trim().toLowerCase();
-        usuarioRepository.save(new Usuario(emailNormalizado, passwordEncoder.encode(password), Rol.ADMIN));
+        Usuario administrador = new Usuario(emailNormalizado, passwordEncoder.encode(password), Rol.ADMIN);
+        administrador.setPasswordProvisoria(true);
+        usuarioRepository.save(administrador);
         log.info("Administrador inicial creado: {}", emailNormalizado);
     }
 }

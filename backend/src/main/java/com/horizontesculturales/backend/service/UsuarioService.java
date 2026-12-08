@@ -19,6 +19,12 @@ public class UsuarioService {
         this.passwordEncoder = passwordEncoder;
     }
 
+    public boolean tienePasswordProvisoria(String email) {
+        return usuarioRepository.findByEmailIgnoreCase(email)
+            .map(Usuario::isPasswordProvisoria)
+            .orElse(false);
+    }
+
     public void cambiarPassword(String email, CambioPasswordRequest request) {
         Usuario usuario = usuarioRepository.findByEmailIgnoreCase(email)
             .orElseThrow(() -> new IllegalStateException("El usuario autenticado no existe en la base"));
@@ -31,6 +37,7 @@ public class UsuarioService {
         }
 
         usuario.setPasswordHash(passwordEncoder.encode(request.passwordNueva()));
+        usuario.setPasswordProvisoria(false);
         usuarioRepository.save(usuario);
     }
 }

@@ -65,6 +65,12 @@ GET {{baseUrl}}/auth/csrf
 ### [200] Quien soy (email y rol ADMIN)
 GET {{baseUrl}}/auth/me
 
+### [204] Cambiar la contrasena
+PUT {{baseUrl}}/auth/password
+X-CSRF-TOKEN: {{csrf.response.body.$.token}}
+Content-Type: application/json
+
+{ "passwordActual": "{{$processEnv ADMIN_PASSWORD}}", "passwordNueva": "ClaveNueva2026" }
 
 # =====================================================================
 # 1. PERSONAS
@@ -786,3 +792,7 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/x-www-form-urlencoded
 
 email=otra.persona@ejemplo.com&password=cualquiera
+
+
+GET {{baseUrl}}/auth/me
+Content-Type: application/x-www-form-urlencoded

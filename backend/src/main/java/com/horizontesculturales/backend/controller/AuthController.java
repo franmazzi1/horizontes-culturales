@@ -34,7 +34,8 @@ public class AuthController {
             .findFirst()
             .map(autoridad -> autoridad.getAuthority().replace("ROLE_", ""))
             .orElse("");
-        return new UsuarioActualResponse(authentication.getName(), rol);
+        boolean provisoria = usuarioService.tienePasswordProvisoria(authentication.getName());
+        return new UsuarioActualResponse(authentication.getName(), rol, provisoria);
     }
     
     @GetMapping("/csrf")

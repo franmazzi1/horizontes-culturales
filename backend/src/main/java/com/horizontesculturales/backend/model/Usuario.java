@@ -1,5 +1,6 @@
 package com.horizontesculturales.backend.model;
 
+import org.hibernate.annotations.ColumnDefault;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -26,6 +27,10 @@ public class Usuario {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 20)
     private Rol rol;
+
+    @Column(nullable = false)
+    @ColumnDefault("false")
+    private boolean passwordProvisoria;
 
     public Usuario() {
     }
@@ -59,5 +64,11 @@ public class Usuario {
     }
     public void setRol(Rol rol) {
         this.rol = rol;
+    }
+    public boolean isPasswordProvisoria() {
+        return passwordProvisoria;
+    }
+    public void setPasswordProvisoria(boolean passwordProvisoria) {
+        this.passwordProvisoria = passwordProvisoria;
     }
 }
